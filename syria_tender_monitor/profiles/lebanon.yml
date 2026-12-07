@@ -1,0 +1,188 @@
+# Country profile — Lebanon.
+#
+# Written against profiles/syria.yml, which is the reference and carries the
+# reasoning for every field. Only what differs for Lebanon is argued here.
+#
+# THE ONE THING THAT MAKES THIS PROFILE DIFFERENT. Syria's country name is
+# effectively unique: nowhere is called Syria. "Lebanon" is a town in at least
+# a dozen US states, a Pennsylvania county, several townships, and a college.
+# SAM.gov and UK Find a Tender scan whole national corpora, so on those two
+# portals a bare "Lebanon" match is not evidence of anything until the US
+# spellings are removed. syria.yml handles its one ambiguous name (Damascus)
+# with place_disqualifiers, but those apply only to ambiguous PLACES, not to
+# the country term itself -- so the suppression here is negative_patterns,
+# which are cut out of the text before any matching runs.
+
+key: lebanon
+name: Lebanon
+iso2: LB
+iso3: LBN
+
+# --- Country terms -----------------------------------------------------------
+strong_terms:
+  - lebanon                   # English
+  - lebanese
+  - "republic of lebanon"      # formal name
+  - "lebanese republic"
+  - liban                      # French
+  - libanais                   # French (masc.)
+  - libanaise
+  - libanon                    # German / Dutch
+  - libanesisch                # German
+  - libano                     # Italian
+  - "líbano"                   # Spanish / Portuguese
+  - libanés
+
+# Arabic as a SUBSTRING: لبنان matches لبنان، اللبنانية، اللبناني، بلبنان.
+arabic_stems:
+  - "لبنان"
+
+# Literal negatives. Nothing in Arabic collides with لبنان the way عراقيل
+# collides with عراق, so this list is Latin-only and short.
+negative_terms:
+  - "lebanon valley college"
+  - "lebanon ford"
+
+# REGEX NEGATIVES -- the US "Lebanon" problem. Cut from the text before the
+# country terms are matched, so they can never become evidence.
+#
+# Two-letter state abbreviations are used ONLY where the abbreviation is not
+# also an English word. "Lebanon or Jordan", "experience in Lebanon", "write
+# to me, Lebanon office" would all be destroyed by OR / IN / ME, so those
+# states are listed by full name only. This is the whole reason the list looks
+# uneven: it is not an oversight.
+negative_patterns:
+  # Lebanon, <US state>. Safe abbreviations plus every full state name.
+  - 'lebanon,?\s*(pa|tn|oh|mo|nh|il|ky|va|ct|nj|ks|sd|wi|nd|wv)(?!\w)'
+  - 'lebanon,?\s*(pennsylvania|tennessee|ohio|oregon|missouri|indiana|illinois|kentucky|virginia|connecticut|kansas|nebraska|maine|wisconsin|south\s+dakota|north\s+dakota|west\s+virginia|new\s+hampshire|new\s+jersey|new\s+york)(?!\w)'
+  # Administrative forms that only exist in the US. "Lebanon Governorate" is
+  # NOT here: Lebanon's own governorates are real.
+  - 'lebanon\s+(county|township|borough|village|junction|valley)(?!\w)'
+  # New Lebanon (NY, OH), West Lebanon (NH, IN). Mount Lebanon is deliberately
+  # absent: Mount Lebanon is a real Lebanese governorate, and blanket-negating
+  # it would throw away genuine notices. Only its US forms are suppressed.
+  - '(?<!\w)(new|west)\s+lebanon(?!\w)'
+  - 'mount\s+lebanon\s+(township|municipality)(?!\w)'
+  - 'mount\s+lebanon,?\s*(pa|pennsylvania)(?!\w)'
+
+# --- Places ------------------------------------------------------------------
+places:
+  - canonical: Beirut
+    variants: [beirut, beyrouth, bayrut, beiruth, "بيروت"]
+  - canonical: Tripoli
+    ambiguous: true          # Tripoli, Libya -- the bigger one, and in the same region
+    variants: [tripoli, "طرابلس"]
+  - canonical: Sidon
+    variants: [sidon, saida, sayda, "صيدا"]
+  - canonical: Tyre
+    ambiguous: true          # "tyre" is a wheel in every British English tender
+    variants: [tyre, sour, sur, "صور"]
+  - canonical: Zahle
+    variants: [zahle, zahlé, zahleh, "زحلة"]
+  - canonical: Baalbek
+    variants: [baalbek, baalbeck, "بعلبك"]
+  - canonical: Jounieh
+    variants: [jounieh, juniyah, "جونية"]
+  - canonical: Byblos
+    variants: [byblos, jbeil, jbail, "جبيل"]
+  - canonical: Nabatieh
+    variants: [nabatieh, nabatiyeh, "al-nabatiyah", "النبطية"]
+  - canonical: Bekaa
+    variants: [bekaa, beqaa, "beka'a", "البقاع"]
+  - canonical: Akkar
+    variants: [akkar, "عكار"]
+  - canonical: Chouf
+    variants: [chouf, shouf, "الشوف"]
+  - canonical: Keserwan
+    variants: [keserwan, kesrouane, kserwan, "كسروان"]
+  - canonical: Batroun
+    variants: [batroun, "البترون"]
+  - canonical: Hermel
+    variants: [hermel, "الهرمل"]
+  - canonical: Mount Lebanon
+    variants: ["mount lebanon", "jabal lubnan", "جبل لبنان"]
+
+# Disqualifiers for the ambiguous spellings above. "Tyre" is the hard one:
+# British English tenders say tyres constantly, and a tyre-supply notice that
+# happened to mention the word would otherwise read as southern Lebanon.
+place_disqualifiers:
+  - 'tripoli,?\s*(libya|libyan|lby)(?!\w)'
+  - '(?<!\w)tyres?(?=\s+(and|&|,)?\s*(tubes?|rims?|wheels?|pressure|supply|replacement|retreading))'
+  - '(?<!\w)(pneumatic|radial|truck|vehicle|bus|tractor)\s+tyres?(?!\w)'
+  - '(?<!\w)tyres?\s+(and|&)\s+(tubes?|batteries|spare\s+parts)(?!\w)'
+
+# --- Domain evidence ---------------------------------------------------------
+tld: lb
+
+# --- Neighbours ---------------------------------------------------------------
+# Lebanon is directly accessible, so cross_border_hub means little here. It is
+# kept because programmes covering Lebanon are often run from Amman or
+# Beirut-adjacent regional offices, and a classification is better than a drop.
+hub_locations:
+  - {name: Amman,    country: JO, variants: [amman, "عمان"]}
+  - {name: Damascus, country: SY, variants: [damascus, damas, dimashq, "دمشق"]}
+  - {name: Nicosia,  country: CY, variants: [nicosia, lefkosia, "نيقوسيا"]}
+
+# Countries hosting Lebanese refugees and displaced Lebanese. Lebanon is far
+# more often the HOST than the source, so this list is short by nature -- and
+# the field means "hosts this country's people", not "people this country
+# hosts". Syrians and Palestinians in Lebanon are work INSIDE Lebanon and must
+# not be classified as refugee_hosting_only; that is what beneficiary_terms
+# below is careful not to catch.
+refugee_hosting_countries: [SY, CY, TR]
+
+# --- Currency ----------------------------------------------------------------
+currency:
+  code: LBP
+  names: [lbp, "lebanese pound", "lebanese pounds", "lebanese lira", "ل.ل", "ليرة لبنانية"]
+  # Lebanon's currency collapsed from 1,507 to roughly 89,500 to the dollar
+  # between 2019 and 2023, and notices from that period are published at
+  # whatever rate applied on the day. The same numeral therefore means wildly
+  # different amounts depending on publication date -- the same hazard
+  # syria.yml documents for redenomination, from a different cause, and the
+  # same answer: report what was published and convert nothing.
+  convert_to_usd: false
+
+# --- Ranking lexicon ---------------------------------------------------------
+ranking_terms:
+  reconstruction: [reconstruction, rehabilitation, recovery, rebuilding, "إعادة إعمار", "إعادة تأهيل"]
+  wash: [wash, water, sanitation, hygiene, sewerage, wastewater, "مياه", "صرف صحي"]
+  energy: [energy, electricity, power, grid, solar, "ليرة", "كهرباء", "طاقة"]
+  health: [health, hospital, clinic, "primary health", "صحة", "مستشفى"]
+  pfm: ["public financial management", pfm, budget, treasury, "financial management",
+        "debt restructuring", "banking sector", "إدارة مالية"]
+  solid_waste: ["solid waste", landfill, recycling, "waste management", "النفايات"]
+  social_protection: ["social protection", "cash transfer", "safety net", "الحماية الاجتماعية"]
+  governance: [governance, "public administration", "civil service", reform, "حكم رشيد", "إصلاح"]
+  consulting: [consultancy, consulting, "technical assistance", advisory, "capacity building",
+               feasibility, evaluation, assessment, supervision, "project management",
+               design, study, training, "استشارية", "دراسة", "تقييم"]
+
+neighbour_names:
+  SY: [syria, syrian, syrie, syrien, "سوري"]
+  JO: [jordan, jordanie, jordanien, "الأردن"]
+  TR: [turkiye, türkiye, turkey, turquie, "türkei", "تركيا"]
+  CY: [cyprus, chypre, zypern, "قبرص"]
+  IQ: [iraq, irak, "العراق"]
+  EG: [egypt, égypte, ägypten, "مصر"]
+
+neighbour_iso3:
+  SY: SYR
+  JO: JOR
+  TR: TUR
+  CY: CYP
+  IQ: IRQ
+  EG: EGY
+
+# Beneficiary-nationality wording for LEBANESE people served elsewhere. Note
+# what is NOT here: "Syrian refugees in Lebanon" and "Palestinian refugees in
+# Lebanon" are work delivered INSIDE Lebanon and must stay in scope. Listing
+# them would exclude a large part of the real Lebanon pipeline.
+beneficiary_terms:
+  - "lebanese refugee"
+  - "lebanese refugees"
+  - "refugees from lebanon"
+  - "displaced lebanese"
+  - "réfugiés libanais"
+  - "libanesische flüchtlinge"
+  - "اللاجئين اللبنانيين"

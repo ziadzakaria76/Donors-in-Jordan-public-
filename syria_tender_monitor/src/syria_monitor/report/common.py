@@ -9,13 +9,25 @@ from ..models import Tender
 from ..screening import DISCLAIMER
 
 SCREENING_DISCLAIMER = DISCLAIMER
-LINK_LABELS = {
-    "inside_syria": "Inside Syria",
-    "cross_border_hub": "Cross-border hub",
-    "regional_crisis": "Regional Syria-crisis",
-    "refugee_hosting_only": "Refugee-hosting country only",
-    "unclassified": "Unclassified",
-}
+# The keys are data -- they appear in config.yml, in the app's JSON contract
+# and in every test -- so they keep saying "syria" whatever country runs. The
+# LABELS are what a person reads, and those have to name the country that
+# actually ran: a Lebanon report whose heading says "Inside Syria" is simply
+# wrong, and wrong in the direction that makes a reader distrust the rest.
+def link_labels(country: str = "") -> dict:
+    name = country or "the target country"
+    return {
+        "inside_syria": f"Inside {name}",
+        "cross_border_hub": "Cross-border hub",
+        "regional_crisis": f"Regional {name}-crisis" if country else "Regional crisis response",
+        "refugee_hosting_only": "Refugee-hosting country only",
+        "unclassified": "Unclassified",
+    }
+
+
+# Kept for callers with no country to hand. Reads "the target country", which
+# is vague but true, rather than naming the wrong one.
+LINK_LABELS = link_labels()
 
 
 def fmt_date(value: Optional[date]) -> str:

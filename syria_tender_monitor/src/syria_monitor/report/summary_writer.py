@@ -11,7 +11,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from ..models import LINK_TYPES
-from .common import (LINK_LABELS, SCREENING_DISCLAIMER, badges, fmt_date, fmt_value,
+from .common import (SCREENING_DISCLAIMER, badges, fmt_date, fmt_value, link_labels,
                      split_live_pipeline)
 
 MAX_ROWS = 60
@@ -51,7 +51,7 @@ def render_summary(result, top_n: int = 10) -> str:
         out.append(f"- {mark} {portal.status_line}")
     out += ["", "**Classification split**", ""]
     for key in LINK_TYPES:
-        out.append(f"- {LINK_LABELS.get(key, key)}: {result.counts.get(key, 0)}")
+        out.append(f"- {link_labels(result.country).get(key, key)}: {result.counts.get(key, 0)}")
     out += ["", f"Duplicates collapsed: {result.duplicates_collapsed} · "
                 f"expired dropped: {result.expired_dropped}", ""]
 

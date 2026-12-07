@@ -32,6 +32,15 @@ on:
     # checked against them by tests/test_app_contract.py -- if either side is
     # edited alone, that test fails instead of a phone.
     inputs:
+      country:
+        description: "Which country to monitor"
+        required: true
+        default: "Syria"
+        type: choice
+        options:
+          - "Syria"
+          - "Iraq"
+          - "Lebanon"
       scope:
         description: "What to report"
         required: true
@@ -129,6 +138,17 @@ jobs:
           pip install -r requirements-browser.txt
           playwright install --with-deps chromium
 
+      # Separate from the run step so the artifact below is named even when
+      # the run fails: `if: always()` would otherwise upload an Iraq run as
+      # "-tender-report-N" with an empty country.
+      - name: Name this run's country
+        env:
+          COUNTRY: ${{ inputs.country }}
+        run: |
+          set -euo pipefail
+          slug=$(printf '%s' "${COUNTRY:-Syria}" | tr '[:upper:]' '[:lower:]')
+          echo "COUNTRY_SLUG=${slug}" >> "$GITHUB_ENV"
+
       - name: Run monitor
         env:
           PYTHONPATH: src
@@ -145,6 +165,7 @@ jobs:
           SCOPE: ${{ inputs.scope }}
           MODE: ${{ inputs.mode }}
           PORTALS: ${{ inputs.portals }}
+          COUNTRY: ${{ inputs.country }}
         run: |
           set -euo pipefail
 
@@ -154,6 +175,23 @@ jobs:
 
           args=()
           for key in ${keys[@]+"${keys[@]}"}; do args+=(--portal "$key"); done
+
+          # The country goes on EVERY invocation below, --capture included:
+          # UNGM's numeric country id is resolved per profile, so a capture
+          # run without it would read Syria's dropdown and report it as the
+          # country that was asked for. Blank is the scheduled run, where
+          # config.yml decides -- the same tri-state as --new-only.
+          prof=()
+          case "${COUNTRY:-}" in
+            Syria)   prof+=(--profile syria) ;;
+            Iraq)    prof+=(--profile iraq) ;;
+            Lebanon) prof+=(--profile lebanon) ;;
+            "")      ;;
+            *)
+              echo "::error::Unknown country '${COUNTRY}'. There is a profile for Syria, Iraq and Lebanon; add profiles/<name>.yml for anything else."
+              exit 1
+              ;;
+          esac
 
           # An empty SCOPE is the scheduled run, which sends no inputs at all --
           # there the config file decides, which is what --new-only/--no-new-only
@@ -170,7 +208,7 @@ jobs:
               # --capture takes one portal at a time; blank means all of them.
               if [ ${#keys[@]} -eq 0 ]; then keys=(all); fi
               for key in "${keys[@]}"; do
-                python -m syria_monitor.cli --capture "$key"
+                python -m syria_monitor.cli ${prof[@]+"${prof[@]}"} --capture "$key"
               done
               ;;
             "test a candidate portal (--probe)")
@@ -182,13 +220,13 @@ jobs:
               exit 1
               ;;
             "dry run"*)
-              python -m syria_monitor.cli --dry-run ${args[@]+"${args[@]}"}
+              python -m syria_monitor.cli ${prof[@]+"${prof[@]}"} --dry-run ${args[@]+"${args[@]}"}
               ;;
             "check reachability only")
-              python -m syria_monitor.cli --check-portals
+              python -m syria_monitor.cli ${prof[@]+"${prof[@]}"} --check-portals
               ;;
             *)
-              python -m syria_monitor.cli --run ${args[@]+"${args[@]}"}
+              python -m syria_monitor.cli ${prof[@]+"${prof[@]}"} --run ${args[@]+"${args[@]}"}
               ;;
           esac
 
@@ -202,7 +240,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: syria-tender-report-${{ github.run_number }}
+          name: ${{ env.COUNTRY_SLUG || 'syria' }}-tender-report-${{ github.run_number }}
           path: |
             syria_tender_monitor/output/*.docx
             syria_tender_monitor/output/*.xlsx

@@ -88,6 +88,15 @@ class CountryMatcher:
         self._strong = [(t, _term_pattern(t)) for t in profile.get("strong_terms", [])]
         self._arabic = list(profile.get("arabic_stems", []))
         self._negative = [(t, _term_pattern(t)) for t in profile.get("negative_terms", [])]
+        # Regex negatives, for a country whose own name is a common place name
+        # somewhere else. Lebanon needs these and Syria does not: "Lebanon" is
+        # a town in at least a dozen US states, and SAM.gov and UK Find a
+        # Tender scan whole national corpora, so a literal negative term per
+        # spelling would be a list without an end. A pattern says it once.
+        # Same contract as negative_terms: matched before anything else, and
+        # cut out of the text so it can never become evidence.
+        self._negative += [(p, re.compile(p, re.IGNORECASE))
+                           for p in profile.get("negative_patterns", [])]
         self._disqualifiers = [re.compile(p, re.IGNORECASE)
                                for p in profile.get("place_disqualifiers", [])]
 

@@ -10,7 +10,7 @@ web and report every **currently open** donor-funded or government tender that
 a consulting firm could bid on.
 
 **Scope for this run**
-- Countries: **Jordan and Syria** *(delete one if you only want the other)*
+- Countries: **Jordan, Syria, Iraq and Lebanon** *(delete any you don't want)*
 - Today's date: **[paste today's date]** — treat it as "now" for every deadline
 - Sectors: **all**. Do not filter by sector. Rank consulting-shaped work higher.
 
@@ -48,20 +48,49 @@ Google summaries; the deadline and reference number must come from the notice.
 16. KfW, via Germany Trade & Invest — gtai.de/en/trade/tenders
 17. JICA Jordan — jica.go.jp/english/overseas/jordan/others/procurement.html
 
-**Syria-specific**
-18. Syria Recovery Trust Fund — srtfund.org/procurements/list
-19. ReliefWeb and the Syria NGO forums, for notices the portals above miss
+**Country-specific**
+18. Syria Recovery Trust Fund — srtfund.org/procurements/list (Syria only)
+19. Iraq — the Ministry of Planning and Iraq Development Fund tender pages,
+    and the KRG Ministry of Planning for Erbil, Sulaymaniyah and Duhok
+20. Lebanon — the Council for Development and Reconstruction (cdr.gov.lb),
+    which runs most donor-financed infrastructure in Lebanon
+21. ReliefWeb and the country NGO forums, for notices the portals above miss
 
 ## Rules
 
-- **Country test.** Keep a notice if its country *field* names Jordan or Syria.
+- **Country test.** Keep a notice if its country *field* names one of the four.
   If there is no country field, keep it only when the title or body names the
-  country or a city in it — Amman, Irbid, Zarqa, Aqaba; Damascus, Aleppo, Homs,
-  Hama, Latakia, Deir ez-Zor, Raqqa, Idlib. When you keep a notice on text
-  alone, say so in the Notes column: "country inferred".
-- **Syria delivery location.** A tender run from Gaziantep, Amman, Beirut or
-  Erbil but delivering *inside* Syria counts. One that only serves refugees in
-  a neighbouring country does not — list those separately as "cross-border".
+  country or a city in it:
+  - **Jordan** — Amman, Irbid, Zarqa, Aqaba, Mafraq
+  - **Syria** — Damascus, Aleppo, Homs, Hama, Latakia, Tartus, Deir ez-Zor, Raqqa, Idlib
+  - **Iraq** — Baghdad, Basra, Mosul, Erbil, Sulaymaniyah, Duhok, Kirkuk, Najaf, Karbala, Anbar
+  - **Lebanon** — Beirut, Tripoli, Sidon/Saida, Tyre, Zahle, Baalbek, Byblos/Jbeil, Bekaa, Akkar
+
+  When you keep a notice on text alone, say so in the Notes column: "country
+  inferred".
+
+- **Two name traps. Check these before you keep a row.**
+  - **"Lebanon" is a town in a dozen US states** — Pennsylvania, Tennessee,
+    Ohio, Oregon, Missouri, Indiana, New Hampshire and more — plus Lebanon
+    County PA and several townships. SAM.gov in particular will hand you US
+    municipal contracts. A SAM.gov or UK notice matching only the bare word
+    "Lebanon" with no Lebanese city, no Arabic and no Middle East context is a
+    US notice: drop it. **But** "Mount Lebanon" is also a real Lebanese
+    governorate, so do not drop that one on sight — check whether it says
+    Pennsylvania.
+  - **"Tyre"** is a city in southern Lebanon and also a wheel. A notice about
+    supplying tyres and tubes is not a Lebanon tender.
+  - Also watch **Tripoli** (Lebanon and Libya) and **Babylon** (Iraq and a
+    town on Long Island).
+- **Delivery location beats management location.** A tender run from
+  Gaziantep, Amman, Beirut, Erbil or Dubai but delivering *inside* one of the
+  four countries counts, and belongs to the country where the work lands.
+- **Refugees are about where the work happens, not who it serves.**
+  - Work delivered in Jordan or Lebanon that serves Syrian refugees is a
+    **Jordan** or **Lebanon** tender — those two host enormous Syrian
+    populations and this is a large part of their real pipeline. Keep it.
+  - Work delivered in Turkiye or Egypt that serves Syrians is *not* a Syria
+    tender. List those separately as "cross-border / refugee-hosting".
 - **Open only.** Drop anything whose deadline has passed. If no deadline is
   published, keep it and write "not stated" — never estimate one.
 - **Keep, don't drop, these — flag them instead:**
@@ -70,9 +99,10 @@ Google summaries; the deadline and reference number must come from the notice.
   - Arabic-only notices → keep the title in Arabic, add an English gloss
 - **Goods and works** (supply of vehicles, construction) — include them but
   rank them last and mark the Type column `goods/works`.
-- **Syria sanctions.** For any Syria tender, note if the notice itself mentions
-  sanctions, licensing or vetting requirements. Do not research the sanctions
-  position of named parties — just report what the notice says.
+- **Sanctions and vetting.** For any Syria or Iraq tender, note if the notice
+  itself mentions sanctions, licensing, end-use or vetting requirements. Do not
+  research the sanctions position of named parties — just report what the
+  notice says.
 
 ## Output
 

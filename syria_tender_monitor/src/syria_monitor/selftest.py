@@ -89,7 +89,7 @@ def self_test(cfg, today: date | None = None) -> int:
     from .models import LINK_TYPES
     from .pipeline import run as run_pipeline
     from .portals import REGISTRY
-    from .report.common import LINK_LABELS
+    from .report.common import link_labels
     from .state import SeenStore
 
     workspace = Path(tempfile.mkdtemp(prefix="syria-selftest-"))
@@ -114,7 +114,7 @@ def self_test(cfg, today: date | None = None) -> int:
     print("-" * 78)
     print("Classification split (every category, including those out of scope):")
     for key in LINK_TYPES:
-        print(f"  {LINK_LABELS.get(key, key):<32} {result.counts.get(key, 0)}")
+        print(f"  {link_labels(result.country).get(key, key):<32} {result.counts.get(key, 0)}")
     print(f"  in scope: {len(result.tenders)} | excluded but logged: {len(result.excluded)} "
           f"| duplicates collapsed: {result.duplicates_collapsed} "
           f"| expired dropped: {result.expired_dropped}")
