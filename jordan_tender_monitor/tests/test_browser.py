@@ -249,7 +249,7 @@ def test_the_browser_dependency_stays_contained():
     # Only a portal backed by a module can reach the browser at all: a
     # data-only portal is a portals.json entry driving the generic cascade,
     # and there is no field in that file which could ask for a render. The
-    # dependency is contained by construction for eight of the thirteen.
+    # dependency is contained by construction for ten of the fifteen.
     coded = {key: module for key, module in registry.MODULES.items()
              if inspect.ismodule(module)}
     check(len(coded) < len(registry.MODULES),
@@ -261,7 +261,7 @@ def test_the_browser_dependency_stays_contained():
     check_eq(users, ["ungm"],
              "browser: only the portal that demonstrably needs it declares it")
     check(len(users) * 2 < len(registry.MODULES),
-          "browser: and it stays a small minority of the thirteen",
+          "browser: and it stays a small minority of them",
           f"{len(users)} of {len(registry.MODULES)}")
 
     for key in users:

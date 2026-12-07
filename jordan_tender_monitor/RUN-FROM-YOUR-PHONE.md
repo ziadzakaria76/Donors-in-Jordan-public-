@@ -42,7 +42,7 @@ Two optional extras:
    | Field | What it does |
    |---|---|
    | **What to report** | *everything currently open* (default — best when you are looking now) or *only what is new since the last run* |
-   | **Limit to these portals** | Leave blank for all thirteen. Or name a few, space-separated: `ungm worldbank giz` |
+   | **Limit to these portals** | Leave blank for every enabled portal. Or name a few, space-separated: `ungm worldbank giz` |
 
 4. Tap the green **Run workflow** button. It takes a couple of minutes.
 

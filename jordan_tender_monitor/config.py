@@ -289,7 +289,7 @@ NATIONAL_ONLY_MARKERS = [
 ]
 
 # --------------------------------------------------------------------------
-# Q10 -- PORTALS: all 13 enabled, tiered by reliability.
+# Q10 -- PORTALS: 15 declared, 14 enabled, tiered by reliability.
 #
 # THE PORTAL LIST IS DATA, NOT CODE. It lives in portals.json and is read and
 # validated by portal_config.py; the three dictionaries below are built from

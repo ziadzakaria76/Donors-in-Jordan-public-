@@ -1,7 +1,7 @@
 """
 A portal that is data alone.
 
-Eight of the thirteen portals need no code: a listing URL, some selector hints
+Ten of the fifteen portals need no code: a listing URL, some selector hints
 and the six-layer cascade are the whole of them. This class is what a
 `portals.json` entry with no `module` becomes -- it exposes exactly the
 interface the registry requires (`fetch_tenders`, `capture`, `SPEC`), so

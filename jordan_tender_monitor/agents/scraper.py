@@ -134,7 +134,7 @@ def _config_health(only: list[str] | None = None) -> list[PortalHealth]:
     file's own diagnosis as the reason, so a typo pushed from a phone is
     visible in the same table as a bot wall.
 
-    A file that could not be read at all is one line rather than thirteen,
+    A file that could not be read at all is one line rather than fifteen,
     because that is the honest description: nothing was configured, so nothing
     can be said about any individual portal.
     """

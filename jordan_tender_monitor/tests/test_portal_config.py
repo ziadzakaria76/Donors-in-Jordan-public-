@@ -507,8 +507,14 @@ FROZEN = {
 
 def test_the_thirteen_portals_are_unchanged_by_the_move_to_data():
     """Identical specs to the modules that were deleted, field by field."""
-    check_eq(list(portals.MODULES), list(FROZEN),
-             "unchanged: the same thirteen portals, in the same order")
+    # The thirteen must all still be there, in the same relative order. Not
+    # "the registry is exactly these thirteen": that reading made adding a
+    # portal -- which PORTALS.md says the app does, by writing this very file
+    # -- fail the suite, so the guard against regression doubled as a ban on
+    # growth. Filtering keeps the regression guard and drops the ban.
+    present = [key for key in portals.MODULES if key in FROZEN]
+    check_eq(present, list(FROZEN),
+             "unchanged: the original thirteen, all present and in order")
 
     for key, want in FROZEN.items():
         module = portals.MODULES.get(key)

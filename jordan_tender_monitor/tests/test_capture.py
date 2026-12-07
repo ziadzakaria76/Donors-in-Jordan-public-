@@ -47,8 +47,23 @@ def _unreachable(reason: str = "transport error - ConnectionError (host blocked)
 
 def test_every_html_portal_is_capturable():
     html_keys = set(portals.html_portals())
-    expected = {"ungm", "ebrd", "eib", "giz", "kfw", "isdb", "sfd", "adfd", "jica"}
-    check_eq(html_keys, expected, "capture: all nine HTML portals expose capture()")
+    # Two subset checks, not one frozen set of nine. --capture is the only
+    # command that shows whether a portal's selectors still match the live
+    # page, so a portal that lands without capture() is one nobody can
+    # diagnose -- and every portal added from the phone app lands as data
+    # alone, which is exactly the kind that needs it.
+    data_only = {p.key for p in portal_config.REGISTRY.portals if p.data_only}
+    undiagnosable = sorted(data_only - html_keys)
+    check(not undiagnosable,
+          "capture: every data-only portal exposes capture()",
+          f"no capture(): {undiagnosable}")
+
+    # And none of the nine that shipped may quietly lose it.
+    shipped = {"ungm", "ebrd", "eib", "giz", "kfw", "isdb", "sfd", "adfd", "jica"}
+    missing = sorted(shipped - html_keys)
+    check(not missing,
+          "capture: the nine original HTML portals are still capturable",
+          f"no longer capturable: {missing}")
 
     for key, module in portals.html_portals().items():
         check(callable(getattr(module, "capture", None)),
@@ -249,7 +264,10 @@ def test_all_broken_is_detected_for_the_subject_line():
 
 
 def test_portal_registry_is_complete():
-    check_eq(len(portals.MODULES), 13, "registry: all thirteen portals registered")
+    # Every portal the file declares, not a frozen count: the file is written
+    # by the phone app over the GitHub API, so its length is data.
+    check_eq(sorted(portals.MODULES), sorted(portal_config.REGISTRY.keys),
+             "registry: every portal in the file is registered")
     for key, module in portals.MODULES.items():
         check(callable(getattr(module, "fetch_tenders", None)),
               f"registry: {key} exposes fetch_tenders()")

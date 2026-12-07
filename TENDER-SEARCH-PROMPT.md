@@ -21,28 +21,36 @@ Google summaries; the deadline and reference number must come from the notice.
 
 **Multilateral and development banks**
 1. World Bank — projects.worldbank.org/en/projects-operations/procurement
-2. EBRD — ecepp.ebrd.com and ebrd.com procurement notices
-3. EIB — eib.org/en/about/procurement/all/index.htm
-4. Islamic Development Bank — isdb.org/project-procurement/tenders
-5. Saudi Fund for Development — sfd.gov.sa/en/tenders-view (also the /ar/ page)
-6. Abu Dhabi Fund for Development — adfd.ae/en/what-we-do/tenders
+2. IFC — worldbank.org/en/about/corporate-procurement/business-opportunities/administrative-procurement,
+   and eConsultant2 at wbgeconsult2.worldbank.org for advisory assignments.
+   IFC is a separate World Bank Group member: its notices are **not** in the
+   World Bank list above, so search both.
+3. EBRD — ecepp.ebrd.com and ebrd.com procurement notices
+4. EIB — eib.org/en/about/procurement/all/index.htm
+5. Islamic Development Bank — isdb.org/project-procurement/tenders
+6. Saudi Fund for Development — sfd.gov.sa/en/tenders-view (also the /ar/ page)
+7. Abu Dhabi Fund for Development — adfd.ae/en/what-we-do/tenders
 
 **United Nations**
-7. UNGM — ungm.org/Public/Notice (covers UNDP, UNICEF, WFP, UNOPS, UNHCR, UNRWA)
-8. UNDP direct — procurement-notices.undp.org
-9. UNRWA — unrwa.org procurement pages (heavy in Jordan, often not on UNGM)
+8. UNGM — ungm.org/Public/Notice (covers UNDP, UNICEF, WFP, UNOPS, UNHCR, UNRWA)
+9. UNDP direct — procurement-notices.undp.org
+10. UNRWA — unrwa.org procurement pages (heavy in Jordan, often not on UNGM)
+11. UNHCR — unhcr.org/get-involved/work-us/become-supplier/bidding-opportunities
+    for the global picture, then the country-office pages, which is where the
+    live notices are: unhcr.org/sy/tender-announcements for Syria. UNHCR has no
+    Jordan tenders page that I could find, so for Jordan rely on UNGM and say so.
 
 **Bilateral donors**
-10. EU TED — ted.europa.eu/en/search/result
-11. UK Find a Tender — find-tender.service.gov.uk/Search
-12. SAM.gov (USAID and US government) — sam.gov/search
-13. GIZ — ausschreibungen.giz.de
-14. KfW, via Germany Trade & Invest — gtai.de/en/trade/tenders
-15. JICA Jordan — jica.go.jp/english/overseas/jordan/others/procurement.html
+12. EU TED — ted.europa.eu/en/search/result
+13. UK Find a Tender — find-tender.service.gov.uk/Search
+14. SAM.gov (USAID and US government) — sam.gov/search
+15. GIZ — ausschreibungen.giz.de
+16. KfW, via Germany Trade & Invest — gtai.de/en/trade/tenders
+17. JICA Jordan — jica.go.jp/english/overseas/jordan/others/procurement.html
 
 **Syria-specific**
-16. Syria Recovery Trust Fund — srtfund.org/procurements/list
-17. ReliefWeb and the Syria NGO forums, for notices the portals above miss
+18. Syria Recovery Trust Fund — srtfund.org/procurements/list
+19. ReliefWeb and the Syria NGO forums, for notices the portals above miss
 
 ## Rules
 
