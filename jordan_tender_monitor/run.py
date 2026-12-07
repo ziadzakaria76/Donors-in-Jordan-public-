@@ -107,7 +107,7 @@ def cmd_check_portals() -> int:
     print(f"\n{total - broken}/{total} portals reachable.\n")
     if broken == total and total:
         print("Every portal was unreachable. That usually means the network or an "
-              "egress policy is blocking them, not that all thirteen sites changed "
+              "egress policy is blocking them, not that every site changed "
               "at once.\n")
     return 0 if broken < total else 1
 

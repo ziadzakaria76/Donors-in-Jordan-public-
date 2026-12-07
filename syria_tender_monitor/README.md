@@ -155,6 +155,59 @@ does not make UNGM return notices.
 | `--self-test` | Pipeline over fixtures with the database and output directory redirected. |
 | `--portal NAME` | Limit a run to one or more portals (repeatable). An unknown key is refused rather than skipped, so a typo cannot look like a run that found nothing. |
 | `--new-only` / `--no-new-only` | Report only tenders never seen before, or the whole open list. Neither flag means "whatever `state.new_only` says", which is how the scheduled run behaves. The seen-database still records everything the run collected either way. |
+| `--profile COUNTRY` | Run against another country: `syria`, `iraq` or `lebanon`. Overrides `profile:` in the config file; every other setting in that file still applies. |
+
+---
+
+## Running another country
+
+The matching engine takes the country as data, so a country is a file in
+`profiles/`, not a code change. Three exist: `syria.yml`, `iraq.yml` and
+`lebanon.yml`.
+
+```bash
+python -m syria_monitor.cli --run --profile iraq
+python -m syria_monitor.cli --run --profile lebanon
+```
+
+From the Actions page, the workflow's **Which country to monitor** dropdown
+does the same thing, and a test refuses a country the dropdown offers without
+a profile behind it.
+
+**Each country keeps its own seen-database.** `seen_tenders.db` stays Syria's;
+Iraq gets `seen_tenders_iraq.db`, Lebanon `seen_tenders_lebanon.db`. Sharing
+one would be wrong in both directions -- a new country's first run would mark
+everything NEW, and a notice seen once under one country would never be
+flagged NEW under another.
+
+**Output filenames and report headings carry the country that ran**, so three
+countries' runs can share an output directory and a reader can tell at a
+glance which is which.
+
+### What a new country does NOT get for free
+
+**UNGM.** The portal needs UNGM's own numeric country id, and there is no way
+to derive it -- see the note in `config.yml`. Syria's is known (2490, read
+from the live dropdown). Iraq's and Lebanon's are not, so UNGM **refuses to
+run** for them rather than searching with a wrong id and reporting an empty
+result that looks like "no tenders in Iraq". To fix one:
+
+```bash
+python -m syria_monitor.cli --capture ungm --profile iraq
+```
+
+and put the id it prints into `portals.ungm.country_ids` in `config.yml`.
+Everything else -- World Bank, TED, UK Find a Tender, UNDP, GIZ, IsDB, GTAI --
+keys off the profile's ISO codes and works immediately.
+
+**SRTF** is the Syria Recovery Trust Fund. It is Syria-only by definition and
+will return nothing for the other two; that is the source, not a fault.
+
+**Lebanon's name is ambiguous in a way Syria's is not.** "Lebanon" is a town in
+at least a dozen US states, and SAM.gov and UK Find a Tender scan whole
+national corpora. `lebanon.yml` suppresses those with `negative_patterns`, and
+the tests pin both directions: the US towns must not match, and "Lebanon or
+Jordan", "Mount Lebanon Governorate" and Arabic لبنان must still match.
 
 ---
 
@@ -263,10 +316,10 @@ Nothing is emailed. Each run writes to `output/` (gitignored):
 
 | File | What it is |
 |---|---|
-| `syria-tenders-YYYY-MM-DD.docx` | The bid-review pack: top-10 brief, live/pipeline split, per-tender detail, diagnostics. Every tender carries a clickable notice link; one without a link says why. |
-| `syria-tenders-YYYY-MM-DD.xlsx` | One row per tender, every field as a column — sort, filter, paste into a bid tracker. |
-| `syria-tenders-YYYY-MM-DD.json` | The full structured record set. This is what makes a bad run diagnosable after the fact; drop it from `output.formats` if you never debug one. |
-| `syria-tenders-YYYY-MM-DD-summary.md` | Short Markdown summary. Always written. |
+| `<country>-tenders-YYYY-MM-DD.docx` | The bid-review pack: top-10 brief, live/pipeline split, per-tender detail, diagnostics. Every tender carries a clickable notice link; one without a link says why. |
+| `<country>-tenders-YYYY-MM-DD.xlsx` | One row per tender, every field as a column — sort, filter, paste into a bid tracker. |
+| `<country>-tenders-YYYY-MM-DD.json` | The full structured record set. This is what makes a bad run diagnosable after the fact; drop it from `output.formats` if you never debug one. |
+| `<country>-tenders-YYYY-MM-DD-summary.md` | Short Markdown summary. Always written. |
 
 Locally:
 

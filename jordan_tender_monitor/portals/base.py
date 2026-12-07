@@ -73,7 +73,7 @@ _last_request: dict[str, float] = {}
 def _wait_for_host(url: str) -> None:
     """Hold at least POLITE_DELAY_SECONDS between requests to the same host.
 
-    Per-host rather than global, so thirteen portals still run in parallel
+    Per-host rather than global, so all fifteen portals still run in parallel
     while no single portal is hammered. Do not lower this to speed runs up --
     the delay is the difference between a monitor and a nuisance, and getting
     the IP blocked costs far more time than it saves.

@@ -1,0 +1,170 @@
+# Country profile — Iraq.
+#
+# Written against profiles/syria.yml, which is the reference and carries the
+# reasoning for every field. Only what differs for Iraq is argued here.
+
+key: iraq
+name: Iraq
+iso2: IQ
+iso3: IRQ
+
+# --- Country terms -----------------------------------------------------------
+# Matched with (?<!\w)term(?!\w), so "iraq" does NOT match "iraqi" -- the
+# trailing letter fails the boundary. Both spellings are therefore listed, the
+# same reason syria.yml lists "syria" and "syrian" separately.
+strong_terms:
+  - iraq                      # English
+  - iraqi
+  - iraqis
+  - "republic of iraq"         # formal name
+  - irak                       # German / French / Dutch / Turkish
+  - irakien                    # French (masc.)
+  - irakienne
+  - irakiens
+  - irakisch                   # German
+  - iraquí                     # Spanish
+  - iracheno                   # Italian
+
+# Arabic as a SUBSTRING, as in syria.yml: عراق matches العراق، عراقي،
+# العراقية، الجمهورية العراقية.
+arabic_stems:
+  - "عراق"
+
+# NEGATIVES. عراقيل means "obstacles" and contains عراق exactly -- it is a
+# common word in Arabic procurement prose ("إزالة العراقيل"), and substring
+# matching on the stem would read every one of them as a country match. This
+# is the Arabic equivalent of the سرياني problem in syria.yml, and it is the
+# reason that file insists the stems be chosen against real text.
+negative_terms:
+  - "عراقيل"                  # obstacles / impediments
+  - "عراقيلا"
+  - "العراقيل"
+
+# --- Places ------------------------------------------------------------------
+places:
+  - canonical: Baghdad
+    variants: [baghdad, bagdad, baghdád, "بغداد"]
+  - canonical: Basra
+    variants: [basra, basrah, "al-basrah", "al basrah", bassorah, "البصرة"]
+  - canonical: Mosul
+    variants: [mosul, mossul, "al-mawsil", "الموصل"]
+  - canonical: Erbil
+    variants: [erbil, irbil, arbil, hawler, hewler, "أربيل"]
+  - canonical: Sulaymaniyah
+    variants: [sulaymaniyah, sulaimaniyah, slemani, sulaimani, "as-sulaymaniyah", "السليمانية"]
+  - canonical: Duhok
+    variants: [duhok, dohuk, dahuk, "دهوك"]
+  - canonical: Kirkuk
+    variants: [kirkuk, karkuk, "كركوك"]
+  - canonical: Najaf
+    variants: [najaf, "an-najaf", "النجف"]
+  - canonical: Karbala
+    variants: [karbala, kerbala, karbalaa, "كربلاء"]
+  - canonical: Ramadi
+    variants: [ramadi, "ar-ramadi", "الرمادي"]
+  - canonical: Fallujah
+    variants: [fallujah, falluja, "al-fallujah", "الفلوجة"]
+  - canonical: Tikrit
+    variants: [tikrit, takrit, "تكريت"]
+  - canonical: Samarra
+    variants: [samarra, "سامراء"]
+  - canonical: Nasiriyah
+    variants: [nasiriyah, nassiriya, "an-nasiriyah", "الناصرية"]
+  - canonical: Amarah
+    variants: [amarah, "al-amarah", "العمارة"]
+  - canonical: Kut
+    variants: [kut, "al-kut", "الكوت"]
+  - canonical: Diwaniyah
+    variants: [diwaniyah, "ad-diwaniyah", "الديوانية"]
+  - canonical: Samawah
+    variants: [samawah, "as-samawah", "السماوة"]
+  - canonical: Zakho
+    variants: [zakho, zakhu, "زاخو"]
+  - canonical: Halabja
+    variants: [halabja, "حلبجة"]
+  - canonical: Anbar
+    variants: [anbar, "al-anbar", "الأنبار"]
+  - canonical: Babylon
+    ambiguous: true          # Babylon, New York -- a town and a Long Island village
+    variants: [babylon, babil, "بابل"]
+  - canonical: Hillah
+    variants: [hillah, hilla, "al-hillah", "الحلة"]
+
+# Disqualifiers for the ambiguous spellings above.
+place_disqualifiers:
+  - 'babylon,?\s+(ny|new\s+york)(?!\w)'
+  - 'babylon\s+(town|village|township)(?!\w)'
+  - '(?<!\w)(north|west)\s+babylon(?!\w)'
+
+# --- Domain evidence ---------------------------------------------------------
+# .iq, and the second-level forms Iraqi institutions actually use.
+tld: iq
+
+# --- Neighbours ---------------------------------------------------------------
+# Iraq has no access restriction of the kind that makes Gaziantep meaningful
+# for Syria: international firms work in Baghdad and Erbil directly. The hubs
+# below are listed because programmes for Iraq are still sometimes run from
+# them, so a notice naming one is worth classifying rather than dropping --
+# but cross_border_hub carries much less weight here than it does for Syria.
+hub_locations:
+  - {name: Amman,       country: JO, variants: [amman, "عمان"]}
+  - {name: Kuwait City, country: KW, variants: ["kuwait city", "مدينة الكويت"]}
+  - {name: Dubai,       country: AE, variants: [dubai, "دبي"]}
+
+# Countries hosting Iraqi refugees and displaced Iraqis.
+refugee_hosting_countries: [JO, SY, TR, LB, EG]
+
+# --- Currency ----------------------------------------------------------------
+currency:
+  code: IQD
+  names: [iqd, "iraqi dinar", "iraqi dinars", "دينار عراقي", "د.ع"]
+  # No redenomination pending, so none of syria.yml's dual-circulation
+  # machinery applies. Still not converted: a rate source is a decision
+  # nobody has made, and an invented one produces plausible wrong numbers.
+  convert_to_usd: false
+
+# --- Ranking lexicon ---------------------------------------------------------
+ranking_terms:
+  reconstruction: [reconstruction, rehabilitation, recovery, rebuilding, "إعادة إعمار", "إعادة تأهيل"]
+  wash: [wash, water, sanitation, hygiene, sewerage, desalination, "مياه", "صرف صحي"]
+  energy: [energy, electricity, power, grid, solar, "gas flaring", "كهرباء", "طاقة"]
+  oil_gas: [oil, gas, petroleum, refinery, upstream, downstream, "نفط", "غاز"]
+  health: [health, hospital, clinic, "primary health", "صحة", "مستشفى"]
+  pfm: ["public financial management", pfm, budget, treasury, "financial management", "إدارة مالية"]
+  demining: [demining, "de-mining", "mine action", uxo, "explosive ordnance", erw, "إزالة الألغام"]
+  governance: [governance, "civil service", decentralisation, decentralization, "رشيد الحكم", "حكم رشيد"]
+  consulting: [consultancy, consulting, "technical assistance", advisory, "capacity building",
+               feasibility, evaluation, assessment, supervision, "project management",
+               design, study, training, "استشارية", "دراسة", "تقييم"]
+
+neighbour_names:
+  JO: [jordan, jordanie, jordanien, "الأردن"]
+  SY: [syria, syrian, syrie, syrien, "سوري"]
+  TR: [turkiye, türkiye, turkey, turquie, "türkei", "تركيا"]
+  LB: [lebanon, liban, libanon, "لبنان"]
+  KW: [kuwait, koweït, "الكويت"]
+  IR: [iran, "إيران"]
+  SA: ["saudi arabia", "arabie saoudite", "السعودية"]
+
+neighbour_iso3:
+  JO: JOR
+  SY: SYR
+  TR: TUR
+  LB: LBN
+  KW: KWT
+  IR: IRN
+  SA: SAU
+
+# Beneficiary-nationality wording: an Iraqi-refugee programme delivered in
+# Jordan or Turkiye is not work inside Iraq, and is the same false-positive
+# class syria.yml documents.
+beneficiary_terms:
+  - "iraqi refugee"
+  - "iraqi refugees"
+  - "refugees from iraq"
+  - "displaced iraqis"
+  - "iraqi asylum"
+  - "réfugiés irakiens"
+  - "irakische flüchtlinge"
+  - "اللاجئين العراقيين"
+  - "لاجئين عراقيين"

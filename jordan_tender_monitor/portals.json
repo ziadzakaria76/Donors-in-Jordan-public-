@@ -268,6 +268,42 @@
       "filter_to_jordan": false,
       "no_listing_reason": "JICA's Jordan office has no procurement page; its notices, when there are any, appear on the office index or via the Ministry of Planning.",
       "notes": "Both URL spellings 404 today, while Bangladesh and Indonesia answer on both -- so this is not a broken scraper and no URL will fix it. The office index was tried and removed: it put two of its own section headings in the report as tenders. Every source here must be a procurement page, not an index."
+    },
+    {
+      "key": "ifc",
+      "name": "IFC / World Bank Group corporate procurement",
+      "enabled": true,
+      "tier": 2,
+      "urls": [
+        "https://www.worldbank.org/en/about/corporate-procurement/business-opportunities/administrative-procurement"
+      ],
+      "selectors": [
+        "table tbody tr",
+        "div.list-item",
+        "ul.list-normal li"
+      ],
+      "anchor_hint": "administrative-procurement",
+      "currency": "USD",
+      "filter_to_jordan": true,
+      "notes": "IFC is a World Bank Group member and its notices do NOT reach the worldbank entry, which reads the IBRD/IDA project-procurement API. IFC's advisory and corporate assignments are advertised here as RFxNow solicitations, each with a number, an issue date and a closing date. Operational consulting also runs through eConsultant2, which is a session-based search app and would need a module. Unprobed: www.worldbank.org is refused by the dev sandbox egress proxy, so these are the generic table-first selectors and the first real run's row count is the evidence. See PORTALS.md."
+    },
+    {
+      "key": "unhcr",
+      "name": "UNHCR (direct, outside UNGM)",
+      "enabled": false,
+      "tier": 3,
+      "urls": [
+        "https://www.unhcr.org/get-involved/work-us/become-supplier/bidding-opportunities",
+        "https://www.unhcr.org/requests-proposals.html"
+      ],
+      "selectors": [
+        "table tbody tr",
+        "div.card",
+        "ul.list-normal li"
+      ],
+      "currency": "USD",
+      "filter_to_jordan": true,
+      "notes": "Disabled deliberately, not provisionally. UNHCR's formal tenders are published on UNGM, which the ungm entry already reads -- UNHCR is in that portal's own name -- so this entry covers only what UNHCR advertises directly. Its global bidding page is prose pointing at UNGM and the supplier portal, and states that country offices each advertise differently; no UNHCR Jordan tenders page exists. Enable it only once --probe shows rows: enabled with an unread URL would report one of fifteen portals unavailable on every run, for a stream UNGM already carries. See PORTALS.md."
     }
   ]
 }

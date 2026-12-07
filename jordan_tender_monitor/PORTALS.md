@@ -15,7 +15,7 @@ gate; this file assumes both.
 **A portal with no `module` is data alone.** Its URLs go through the six-layer
 cascade — feed, embedded JSON, CSS selectors, header-aware tables, structural
 inference, anchor pattern — and the first layer whose rows score as a genuine
-listing wins. Eight of the thirteen are like this, and so is every portal added
+listing wins. Ten of the fifteen are like this, and so is every portal added
 from the phone app.
 
 **A portal with a `module` has bespoke fetch logic** in
@@ -185,6 +185,43 @@ Jordan that day.
 
 ---
 
+### IFC — `ifc`
+
+**IFC money does not come through the `worldbank` entry.** That portal reads the
+IBRD/IDA project-procurement API, which carries notices issued *by borrowers*
+under Bank-financed projects. IFC is a separate World Bank Group member, lends
+to the private sector, and advertises its own advisory and corporate
+assignments through WBG Corporate Procurement. Neither stream appears in the
+other, so a monitor with `worldbank` in it was still missing IFC entirely.
+
+The URL is the Corporate Procurement **Administrative Procurement** listing,
+which publishes RFxNow solicitations as rows carrying a solicitation number, an
+issue date and a closing date. That shape — a dated table — is what the
+header-aware table layer of the cascade reads best, which is why no selectors
+beyond the generic table-first set are pinned here.
+
+**What has NOT been established.** `www.worldbank.org` is refused by the
+development sandbox's egress proxy (`connect_rejected, HTTP 403`), so this
+entry was written from the public listing's documented shape and has never been
+fetched from a machine that could reach it. The first scheduled run is the
+evidence. If it reports `unavailable`, that is a URL to re-probe, not a scraper
+to debug; if it reports rows, read three of them before trusting the deadlines —
+see the GIZ note above for why a high quality score is evidence about shape and
+never about correctness.
+
+**`filter_to_jordan` is true, and will drop almost everything.** Corporate
+Procurement buys for WBG offices worldwide, so most rows are global HQ services
+with no country at all. A run that reads 40 rows and reports 0 tenders is this
+portal working, not failing.
+
+**Known gap: eConsultant2.** IFC's *operational* consulting assignments —
+the closest thing here to the firm's own line of work — are advertised through
+`wbgeconsult2.worldbank.org`, a session-based search application rather than a
+page. A URL alone will not read it, for the same reason UNGM needed a module.
+Adding it is a module, not a config change, and it is not done.
+
+---
+
 ## Tier 3 — announcements only
 
 ### Saudi Fund for Development — `sfd`
@@ -261,6 +298,39 @@ Those are the page's own section headings. A clean, honest 404 became a listing
 of navigation dressed as opportunities — strictly worse than the failure it
 replaced. **An index page is not a listing**, and a test pins every JICA source
 to a procurement page.
+
+---
+
+### UNHCR — `unhcr`, disabled
+
+**UNHCR was already in the monitor before this entry existed.** It is in the
+`ungm` portal's own display name, because UNHCR publishes its formal tenders on
+UNGM along with UNDP, UNICEF, WFP, UNOPS and UNRWA. UNHCR's own supplier
+guidance says the same thing: it directs firms to UNGM and to its supplier
+registration portal. So this entry does not add UNHCR; it adds only what UNHCR
+advertises *outside* UNGM.
+
+**It ships disabled, and that is a decision rather than a placeholder.** Two
+reasons, in order of weight:
+
+1. The global bidding page is prose. It explains how to become a supplier and
+   states that each country office advertises through its own channels —
+   websites, newspapers — rather than listing notices. A URL pointed at prose
+   reads zero rows forever, and `enabled: true` would put "1 of 15 portals
+   unavailable" on top of every report, which is how a reader learns to ignore
+   the status table.
+2. There is no UNHCR Jordan tenders page to point at. Country offices that
+   have one publish at `unhcr.org/<code>/...` — Ukraine, Türkiye, Egypt, Greece
+   and Syria all do — and Jordan does not appear to. The Syria office page
+   exists (`unhcr.org/sy/tender-announcements`) and is for the Syria monitor,
+   not this one.
+
+**To enable it**, probe it first: run the monitor in *test a candidate portal*
+mode with this entry as the candidate, and read the sample rows. Rows that are
+notices → flip `enabled` to true. Rows that are navigation, or no rows → leave
+it off and prefer a country-office URL if one appears. `unhcr.org` is also
+refused by the development sandbox's egress proxy, so this cannot be settled
+from a dev box either way.
 
 ---
 

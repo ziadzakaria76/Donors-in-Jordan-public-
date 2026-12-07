@@ -18,7 +18,7 @@ from docx.oxml.ns import qn
 from docx.shared import Pt, RGBColor
 
 from ..models import LINK_TYPES
-from .common import (LINK_LABELS, SCREENING_DISCLAIMER, badges, fmt_date, fmt_value,
+from .common import (SCREENING_DISCLAIMER, badges, fmt_date, fmt_value, link_labels,
                      split_live_pipeline)
 
 ARABIC_FONT = "Arial"
@@ -128,7 +128,9 @@ def write_docx(result, path: Path, top_n: int = 10) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     doc = Document()
 
-    doc.add_heading("Syria Tender Intelligence", level=0)
+    title = (f"{result.country} Tender Intelligence" if result.country
+             else "Tender Intelligence")
+    doc.add_heading(title, level=0)
     _para(doc, result.subject(), size=11, bold=True, color="1B4F72")
     _para(doc, f"Run started {result.started} | in scope: {len(result.tenders)} "
                f"| new: {len(result.new_tenders)} | excluded but logged: {len(result.excluded)}",
@@ -142,7 +144,8 @@ def write_docx(result, path: Path, top_n: int = 10) -> Path:
     for rank, tender in enumerate(result.tenders[:top_n], start=1):
         _para(doc, f"{rank}. [{tender.score:.0f}] {tender.title}", size=11, bold=True)
         _para(doc, f"     {tender.portal} | closes {fmt_date(tender.closing_date)} | "
-                   f"{fmt_value(tender)} | {LINK_LABELS.get(tender.syria_link_type, '')}", size=9)
+                   f"{fmt_value(tender)} | "
+                   f"{link_labels(result.country).get(tender.syria_link_type, '')}", size=9)
         marks = badges(tender)
         if marks:
             _para(doc, "     " + " · ".join(marks), size=9, color="7D3C00")
@@ -186,7 +189,7 @@ def write_docx(result, path: Path, top_n: int = 10) -> Path:
     _para(doc, "Classification split (all categories, including those out of scope)",
           bold=True, space_after=2)
     for key in LINK_TYPES:
-        _para(doc, f"  {LINK_LABELS.get(key, key)}: {result.counts.get(key, 0)}", size=9)
+        _para(doc, f"  {link_labels(result.country).get(key, key)}: {result.counts.get(key, 0)}", size=9)
     _para(doc, f"  duplicates collapsed across portals: {result.duplicates_collapsed} | "
                f"expired dropped: {result.expired_dropped}", size=9)
 

@@ -27,7 +27,7 @@ from .pipeline import run as run_pipeline, scope_summary
 from .portals import HTML_PORTALS, REGISTRY
 from .report import (write_app_json, write_docx, write_json, write_summary,
                      write_xlsx)
-from .report.common import LINK_LABELS, fmt_date, fmt_value
+from .report.common import fmt_date, fmt_value, link_labels
 
 FIXTURE_DIR = Path(__file__).resolve().parents[2] / "tests" / "fixtures"
 LIVE_DIR = FIXTURE_DIR / "live"
@@ -259,6 +259,7 @@ def _row_country_lines(html: str, row_selector: str | None = None,
 
 
 def _print_result(result, cfg) -> None:
+    labels = link_labels(cfg.profile.get("name", ""))
     print("\n" + result.subject())
     print("-" * 78)
     for portal in result.portals:
@@ -266,7 +267,7 @@ def _print_result(result, cfg) -> None:
     print("-" * 78)
     print(scope_summary(result))
     for key in LINK_TYPES:
-        print(f"  {LINK_LABELS.get(key, key):<32} {result.counts.get(key, 0)}")
+        print(f"  {labels.get(key, key):<32} {result.counts.get(key, 0)}")
     print(f"  duplicates collapsed: {result.duplicates_collapsed} | "
           f"expired dropped: {result.expired_dropped}")
     if result.screening_error:
@@ -294,6 +295,11 @@ def _print_result(result, cfg) -> None:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="syria-monitor")
     parser.add_argument("--config", type=Path, default=None)
+    parser.add_argument("--profile", default=None, metavar="COUNTRY",
+                        help="country profile to run: a file in profiles/ "
+                             "(syria, iraq, lebanon). Overrides config.yml's "
+                             "`profile:`; everything else in the config file "
+                             "still applies.")
     parser.add_argument("--check-portals", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--run", action="store_true")
@@ -314,7 +320,7 @@ def main(argv=None) -> int:
                              "(default: state.new_only from the config)")
     args = parser.parse_args(argv)
 
-    cfg = load_config(args.config)
+    cfg = load_config(args.config, profile=args.profile)
 
     # --capture validates its portal on line 73 and this did not, which was
     # survivable while --portal came from someone typing a command they had
@@ -376,15 +382,20 @@ def main(argv=None) -> int:
 
     out_dir = cfg.output_dir
     stamp = date.today().isoformat()
+    # The country that ran, not the one this monitor was first written for.
+    # An Iraq run writing syria-tenders-*.docx is a file nobody can trust at
+    # a glance, and three countries' runs would overwrite each other in a
+    # shared output directory.
+    slug = cfg.profile.get("key", "tenders")
     top_n = cfg.get("output.top_n", 10)
     formats = cfg.get("output.formats", ["docx", "xlsx"])
     written = []
     if "docx" in formats:
-        written.append(write_docx(reported, out_dir / f"syria-tenders-{stamp}.docx", top_n))
+        written.append(write_docx(reported, out_dir / f"{slug}-tenders-{stamp}.docx", top_n))
     if "xlsx" in formats:
-        written.append(write_xlsx(reported, out_dir / f"syria-tenders-{stamp}.xlsx"))
+        written.append(write_xlsx(reported, out_dir / f"{slug}-tenders-{stamp}.xlsx"))
     if "json" in formats:
-        written.append(write_json(reported, out_dir / f"syria-tenders-{stamp}.json", cfg.profile))
+        written.append(write_json(reported, out_dir / f"{slug}-tenders-{stamp}.json", cfg.profile))
 
     # ALWAYS WRITTEN, and not one of the optional formats. This is the only way
     # the Android app can read a run: GitHub's REST API does not expose a job's
@@ -399,12 +410,12 @@ def main(argv=None) -> int:
     # enforces. Reshaping ours to match would lose the diagnostic detail; the
     # two answer different questions and there is no cost to writing both.
     written.append(write_app_json(
-        reported, out_dir / f"syria-tenders-{stamp}-app.json", cfg.profile,
+        reported, out_dir / f"{slug}-tenders-{stamp}-app.json", cfg.profile,
         new_only=new_only))
 
     # Always written, whatever the formats: it is what carries portal health to
     # somewhere a person sees without opening a document.
-    summary = write_summary(reported, out_dir / f"syria-tenders-{stamp}-summary.md", top_n)
+    summary = write_summary(reported, out_dir / f"{slug}-tenders-{stamp}-summary.md", top_n)
     written.append(summary)
 
     store.record(result.tenders)

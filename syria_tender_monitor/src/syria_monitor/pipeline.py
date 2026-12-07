@@ -25,6 +25,11 @@ _WS = re.compile(r"\s+")
 @dataclass
 class RunResult:
     started: str
+    # The profile's display name. Carried on the result because the report
+    # writers render a country name and had no way to know it: every one of
+    # them said "Inside Syria" whatever profile ran. Defaulted, so a test or
+    # caller that builds a RunResult without one still works.
+    country: str = ""
     tenders: list[Tender] = field(default_factory=list)          # in scope
     excluded: list[Tender] = field(default_factory=list)         # out of scope, kept for audit
     portals: list[PortalOutcome] = field(default_factory=list)
@@ -62,8 +67,12 @@ class RunResult:
         if total and not self.available:
             return "ACTION NEEDED: all portals unreachable -- no data this run"
         new, live = len(self.new_tenders), len(self.tenders)
-        head = (f"Syria tenders -- {new} new, {live} open" if new
-                else f"Syria tenders -- no new opportunities, {live} open")
+        # self.country, not a literal: this subject is the line that reaches a
+        # phone notification, and "Syria tenders" on an Iraq run is the one
+        # place a wrong country would be read and believed without checking.
+        what = f"{self.country} tenders" if self.country else "Tenders"
+        head = (f"{what} -- {new} new, {live} open" if new
+                else f"{what} -- no new opportunities, {live} open")
         if self.failed:
             names = ", ".join(p.label for p in self.failed)
             return f"{head} | WARNING: {len(self.failed)} portal(s) down ({names})"
@@ -84,7 +93,8 @@ def run(cfg: Config, fetcher: Optional[Fetcher] = None, screener: Optional[Scree
     matcher = CountryMatcher(profile)
     gate = CountryGate(profile, matcher, Classifier(profile, matcher))
 
-    result = RunResult(started=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    result = RunResult(started=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                       country=profile.get("name", ""))
 
     # 1. collect. A failing portal is skipped and reported, never fatal.
     collected: list[Tender] = []

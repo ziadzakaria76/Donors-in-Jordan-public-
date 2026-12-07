@@ -193,7 +193,7 @@ hints — and [`PORTALS.md`](PORTALS.md) holds the reasoning that goes with each
 entry, because JSON cannot carry a comment and every one of those notes was
 written after getting it wrong once.
 
-Eight of the thirteen are **data alone**: no module, no code, read through the
+Ten of the fifteen are **data alone**: no module, no code, read through the
 same six-layer cascade as everything else. Adding one is an entry in that file:
 
 ```json

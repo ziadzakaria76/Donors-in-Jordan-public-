@@ -33,7 +33,11 @@ COLUMNS = [
     ("Contact", lambda t: t.contact or ""),
     ("Language", lambda t: t.language or ""),
     ("Delivery country", lambda t: t.delivery_country or ""),
-    ("Syria link", lambda t: t.syria_link_type),
+    # "Country link", not "Syria link": the column holds inside_syria /
+    # cross_border_hub / refugee_hosting_only, which classify the link to
+    # WHICHEVER country ran. The field name stays syria_link_type because the
+    # app's JSON contract and every test read that key.
+    ("Country link", lambda t: t.syria_link_type),
     ("Sanctions flag", lambda t: "; ".join(h["matched_name"] for h in t.screening)),
     ("Flags", lambda t: "; ".join(t.flags)),
     ("URL", lambda t: t.url or ""),

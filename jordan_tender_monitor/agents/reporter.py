@@ -9,9 +9,9 @@ nothing matched, a dead monitor goes unnoticed for weeks and you find out when
 someone asks why you missed a bid. So:
 
     Jordan Tenders - 7 new opportunities
-    Jordan Tenders - no new opportunities (13/13 portals OK)
+    Jordan Tenders - no new opportunities (all portals OK)
     Jordan Tenders - 4 new, 3 portals unavailable
-    ACTION NEEDED: Jordan Tenders - all 13 portals unreachable
+    ACTION NEEDED: Jordan Tenders - every portal unreachable
 
 THE EMAIL NEVER DROPS A TENDER. Outlook clips messages over roughly 100 KB and
 hides the tail without saying so, so full detail is rendered for the top
